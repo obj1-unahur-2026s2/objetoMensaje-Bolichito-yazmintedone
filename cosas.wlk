@@ -72,6 +72,12 @@ object remera {
   method color(){return rojo}
   method material(){return lino}
   method peso(){return 800}
+
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
+
+  method esBrillante() { return self.material().esBrillante() }
 }
 /*
 color=pardo
@@ -82,6 +88,13 @@ object pelota {
   method color(){return pardo}
   method material(){return cuero}
   method peso(){return 1300}
+
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
+
+  method esBrillante() { return self.material().esBrillante() }
+
 }
 /*
 color=verde
@@ -92,6 +105,12 @@ object biblioteca {
   method color(){return verde}
   method material(){return madera}
   method peso(){return 8000}
+
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
+
+  method esBrillante() { return self.material().esBrillante() }
 }
 /*
 color=celeste
@@ -102,8 +121,15 @@ object muñeco {
   var pesoInicial=0
   method color(){return celeste}
   method material(){return vidrio}
-  method pesoInicial(){return pesoInicial}
+  method peso(){return pesoInicial}
+  
   method cambiarPeso(unPeso){pesoInicial=unPeso} 
+
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
+
+  method esBrillante() { return self.material().esBrillante() }
 }
 /*
 material=cobre
@@ -122,29 +148,76 @@ object placa {
   method peso(){return pesoInicial}
   method cambiarPeso(nuevoPeso){pesoInicial=nuevoPeso}
 
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
+
+  method esBrillante() { return self.material().esBrillante() }
+
 }
 
+/*
+-color=celeste
+material=cobre
+peso=180
+*/
 object arito {
   method color(){return celeste}
   method material(){return cobre}
   method peso(){return 180}
+
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
+
+   method esBrillante() { return self.material().esBrillante() }
 }
 
+/*
+material=madera
+peso=1700
+var colorInicial=naranja
+puede cambiar de color
+*/
 object banquito {
     var colorInicial=naranja
-  method material(){return madera }
-  method peso(){return 1700}
-  method color(){colorInicial}
 
-  method cambiarColor(){}
+  method color(){return colorInicial}
+
+  method cambiarColor(unColor){colorInicial=unColor}
+
+  method material(){return madera}
+  method peso(){return 1700} 
+
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
 }
 
+/*
+color:rojo
+material:cobre
+tiene un objeto adentro->cualquiera de los definidios(puede cmbiar)
+peso=400 + el peso de lo que tiene adentro
+*/
 object cajita {
+  var tieneAdentro= banquito
   method color(){return rojo}
   method material(){return cobre}
-  method peso(){return 400 + cosa.peso()}
 
-  method guardarAdentro(cosa){cosa}
+  method objetoAdentro(){return tieneAdentro}
+  method cambiarObjetoDeAdentro(unaCosa){tieneAdentro=unaCosa}
+
+  method peso(){return 400 + self.objetoAdentro().peso()}
+
+  method esDeColorFuerte() { 
+    return self.color().esDeColorFuerte() 
+  }
+
+  method esBrillante() { 
+    return self.material().esBrillante() 
+  }
+
   
 }
 
